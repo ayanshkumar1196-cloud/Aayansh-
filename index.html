@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ayansh Kumar — 3D Animated Coding &amp; Web Portfolio</title>
+  <meta name="description" content="Official 3D animated portfolio of Ayansh Kumar, Class 5A student at DAV Public School, Saharsa, Bihar. Young coder &amp; web developer building interactive 3D websites." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-light="gold">
+  <div class="ambient-glow" aria-hidden="true"></div>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="Ayansh Kumar home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round">
+            <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"></polygon>
+            <polyline points="3 7 12 12 21 7"></polyline>
+            <line x1="12" y1="12" x2="12" y2="22"></line>
+          </svg>
+        </span>
+        <span>Ayansh Kumar</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="#work">3D Work</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#avatar">Avatar &amp; About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-primary btn-sm" href="#contact">Need a Website?</a>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu" aria-expanded="false">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="#work">3D Work</a>
+      <a href="#skills">Skills</a>
+      <a href="#avatar">Avatar &amp; About</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero" aria-label="Introduction">
+      <div class="hero-canvas-wrap" id="heroCanvasWrap">
+        <canvas id="heroCanvas" aria-label="Interactive 3D animated sculpture"></canvas>
+      </div>
+      <div class="hero-vignette" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="kicker">Young Coder &amp; Web Developer · Saharsa, Bihar</div>
+            <h1>Ayansh Kumar</h1>
+            <p class="hero-sub">
+              Student of <strong>Class 5A at DAV Public School, Saharsa, Bihar</strong>.
+              I love coding and building interactive <strong>3D animated websites</strong>.
+              Need a website for your idea or project? Send me an email and let's build it.
+            </p>
+            <div class="hero-cta-row">
+              <a class="btn btn-primary" href="#work">Explore 3D Work</a>
+              <button class="btn btn-accent" id="heroVoiceBtn" type="button">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <polygon points="6 4 20 12 6 20 6 4"></polygon>
+                </svg>
+                <span>Play Voice Intro</span>
+              </button>
+              <a class="btn btn-secondary" href="mailto:ayanshkumar.1196@gmail.com">Email Me</a>
+            </div>
+            <div class="hero-hint">
+              <span>Drag background to orbit 3D scene</span>
+              <span>·</span>
+              <span id="engineBadge">WebGL 3D Active</span>
+            </div>
+          </div>
+
+          <div class="hero-portrait-zone">
+            <div class="holo-stage">
+              <div class="holo-ring" aria-hidden="true"></div>
+              <div class="holo-ring-2" aria-hidden="true"></div>
+              <div class="holo-card" id="holoCard">
+                <div class="holo-photo-wrap">
+                  <img
+                    class="holo-photo"
+                    src="assets/ayansh.jpg"
+                    alt="Ayansh Kumar — Class 5A, DAV Public School, Saharsa"
+                  />
+                  <div class="holo-sheen" id="holoSheen" aria-hidden="true"></div>
+                  <div class="holo-photo-grad" aria-hidden="true"></div>
+                  <div class="holo-caption">
+                    <div>
+                      <div class="holo-name">Ayansh Kumar</div>
+                      <div class="holo-meta">Class 5A · DAV Saharsa</div>
+                    </div>
+                    <span class="holo-tag">Coder</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-bottom-bar">
+          <div class="scene-tabs" role="tablist" aria-label="Hero 3D model switcher">
+            <button class="scene-tab active" data-scene="knot" role="tab" aria-selected="true">01 Nexus Knot</button>
+            <button class="scene-tab" data-scene="orbital" role="tab" aria-selected="false">02 Orbital Core</button>
+            <button class="scene-tab" data-scene="prism" role="tab" aria-selected="false">03 Prism Array</button>
+          </div>
+          <span class="hero-hint">Scroll down to explore interactive 3D builds</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live 3D Engine Control Strip -->
+    <div class="control-strip" aria-label="3D animation controls">
+      <div class="container control-inner">
+        <div class="ctrl-group">
+          <span>3D Engine</span>
+          <button class="ctrl-btn active" id="playToggleBtn" type="button">Pause Motion</button>
+          <button class="ctrl-btn" id="wireToggleBtn" type="button">Wireframe: Off</button>
+          <label class="range-wrap" for="speedSlider">
+            Speed
+            <input id="speedSlider" type="range" min="0.2" max="2.4" step="0.1" value="1" />
+            <span id="speedReadout">1.0x</span>
+          </label>
+        </div>
+
+        <div class="ctrl-group">
+          <span>Lighting</span>
+          <button class="ctrl-btn active" data-light-btn="gold" type="button">Warm Gold</button>
+          <button class="ctrl-btn" data-light-btn="cyan" type="button">Arctic Cyan</button>
+          <button class="ctrl-btn" data-light-btn="noir" type="button">Studio Noir</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive 3D Showcase -->
+    <section id="work">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow">Interactive 3D Gallery</div>
+            <h2>Selected 3D Builds</h2>
+          </div>
+          <div>
+            <p class="section-desc" style="margin-bottom: 14px;">
+              Every preview below runs in real-time 3D right in your browser. Click any card to inspect, drag-orbit, and toggle wireframe view.
+            </p>
+            <div class="filter-row" role="tablist" aria-label="Filter 3D work">
+              <button class="filter-btn active" data-filter="all" type="button">All</button>
+              <button class="filter-btn" data-filter="3d" type="button">3D Web</button>
+              <button class="filter-btn" data-filter="interactive" type="button">Interactive</button>
+              <button class="filter-btn" data-filter="creative" type="button">Creative</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="work-grid" id="workGrid">
+          <article class="work-card reveal" data-category="3d" data-project="orbital">
+            <div class="work-stage">
+              <canvas data-scene="orbital" aria-label="Cosmic Gyro Engine 3D preview"></canvas>
+              <span class="work-badge">3D Web</span>
+              <span class="work-open-hint">Click to Orbit</span>
+            </div>
+            <div class="work-body">
+              <div>
+                <h3 class="work-title">Cosmic Gyro Engine</h3>
+                <p class="work-desc">Triple nested gimbal rings spinning smoothly around a faceted luminous core with real-time rim reflections.</p>
+              </div>
+              <span class="work-arrow" aria-hidden="true">↗</span>
+            </div>
+          </article>
+
+          <article class="work-card reveal" data-category="interactive" data-project="ribbon">
+            <div class="work-stage">
+              <canvas data-scene="ribbon" aria-label="Fluid Wave Ribbon 3D preview"></canvas>
+              <span class="work-badge">Interactive</span>
+              <span class="work-open-hint">Click to Orbit</span>
+            </div>
+            <div class="work-body">
+              <div>
+                <h3 class="work-title">Fluid Wave Ribbon</h3>
+                <p class="work-desc">Sculptural twisted ribbon geometry simulating continuous motion waves under studio lighting.</p>
+              </div>
+              <span class="work-arrow" aria-hidden="true">↗</span>
+            </div>
+          </article>
+
+          <article class="work-card reveal" data-category="3d" data-project="prism">
+            <div class="work-stage">
+              <canvas data-scene="prism" aria-label="Crystal Prism Vault 3D preview"></canvas>
+              <span class="work-badge">3D Web</span>
+              <span class="work-open-hint">Click to Orbit</span>
+            </div>
+            <div class="work-body">
+              <div>
+                <h3 class="work-title">Crystal Prism Vault</h3>
+                <p class="work-desc">Geometric octahedron crystal suspended inside an orbiting shard ring with smooth Fresnel sheen.</p>
+              </div>
+              <span class="work-arrow" aria-hidden="true">↗</span>
+            </div>
+          </article>
+
+          <article class="work-card reveal" data-category="creative" data-project="shutter">
+            <div class="work-stage">
+              <canvas data-scene="shutter" aria-label="Solaris Shutter 3D preview"></canvas>
+              <span class="work-badge">Creative</span>
+              <span class="work-open-hint">Click to Orbit</span>
+            </div>
+            <div class="work-body">
+              <div>
+                <h3 class="work-title">Solaris Shutter</h3>
+                <p class="work-desc">Twelve interlocking radial aperture blades moving in synchronized wave rotation.</p>
+              </div>
+              <span class="work-arrow" aria-hidden="true">↗</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills & Capabilities -->
+    <section id="skills">
+      <div class="container split-grid">
+        <div class="reveal">
+          <div class="eyebrow">What I Build</div>
+          <h2>Coding Ideas into Motion</h2>
+          <p class="section-desc" style="margin-top: 14px;">
+            I enjoy turning creative ideas into living websites using code, clean layout design, and smooth 3D visuals that work on both phones and computers.
+          </p>
+
+          <div class="poly-showcase" id="polyStage">
+            <canvas id="polyCanvas" aria-label="Interactive 3D geometric polyhedron"></canvas>
+            <span class="poly-label">Drag to rotate · Dual Geo Matrix</span>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <div class="cap-list">
+            <div class="cap-row">
+              <span class="cap-num">01</span>
+              <div>
+                <h3 class="cap-title">Custom Websites</h3>
+                <p class="cap-text">Personal portfolios, landing pages, and creative project websites designed to look crisp on desktop and mobile screens.</p>
+              </div>
+            </div>
+            <div class="cap-row">
+              <span class="cap-num">02</span>
+              <div>
+                <h3 class="cap-title">3D Web Animation</h3>
+                <p class="cap-text">Real-time WebGL lighting, smooth camera parallax, rotating geometry, wireframe inspection modes, and interactive controls.</p>
+              </div>
+            </div>
+            <div class="cap-row">
+              <span class="cap-num">03</span>
+              <div>
+                <h3 class="cap-title">Modern UI &amp; Interactivity</h3>
+                <p class="cap-text">Hover effects, 3D tilting cards, modals, filterable galleries, and clean typography built with HTML, CSS, and JavaScript.</p>
+              </div>
+            </div>
+            <div class="cap-row">
+              <span class="cap-num">04</span>
+              <div>
+                <h3 class="cap-title">Creative Web Experiments</h3>
+                <p class="cap-text">Always exploring new coding techniques, voice-powered browser intros, and interactive visual ideas.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="stack-strip" aria-label="Core technologies">
+            <span>HTML5</span>
+            <span>CSS3</span>
+            <span>JavaScript</span>
+            <span>WebGL</span>
+            <span>3D Animation</span>
+            <span>Web Speech API</span>
+            <span>GitHub Pages</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About & Interactive Avatar / Voice Intro -->
+    <section id="avatar" class="avatar-section-bg">
+      <div class="container about-grid">
+        <div class="avatar-panel reveal">
+          <div class="eyebrow" style="margin-bottom: 12px;">Interactive Avatar &amp; Voice</div>
+          <div class="avatar-visual">
+            <canvas id="voiceVizCanvas" aria-label="Audio reactive 3D ring visualizer"></canvas>
+            <img
+              class="avatar-thumb"
+              src="assets/ayansh.jpg"
+              alt="Ayansh Kumar avatar portrait"
+            />
+          </div>
+
+          <div class="voice-controls">
+            <button class="btn btn-primary btn-sm" id="playIntroBtn" type="button">Play Voice Intro</button>
+            <button class="btn btn-secondary btn-sm" id="stopIntroBtn" type="button">Stop</button>
+            <span class="voice-status" id="voiceStatus">Ready to speak</span>
+          </div>
+
+          <p class="voice-note">
+            This intro uses your browser's built-in <strong>Web Speech API</strong> voice with a pulsing 3D wave ring. Whenever you want to upgrade to a talking 3D character using your own recorded voice, follow the 3-step pipeline below:
+          </p>
+
+          <div class="pipeline-steps">
+            <div class="pipe-step">
+              <b>01 · RIGGED .GLB</b>
+              <span>Create a 3D avatar with face blendshapes in Ready Player Me or Blender.</span>
+            </div>
+            <div class="pipe-step">
+              <b>02 · THREE.JS</b>
+              <span>Load the avatar with GLTFLoader, lighting, and mouse parallax.</span>
+            </div>
+            <div class="pipe-step">
+              <b>03 · LIP-SYNC</b>
+              <span>Play recorded voice via Web Audio API to animate mouth targets.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <div class="eyebrow">About Me</div>
+          <h2>Hi, I'm Ayansh Kumar</h2>
+          <p class="section-desc" style="margin-top: 14px; max-width: 540px;">
+            I'm a student in Class 5A at DAV Public School, Saharsa, Bihar, with a strong passion for coding and web creation. I love designing interactive 3D websites that move smoothly and stand out on the web.
+          </p>
+          <p class="section-desc" style="margin-top: 12px; max-width: 540px;">
+            If you need a website made — whether it's a portfolio, a project showcase, or a cool animated page — feel free to message me directly by email!
+          </p>
+
+          <div class="profile-facts">
+            <div class="fact-row">
+              <span class="fact-label">Name</span>
+              <span class="fact-val">Ayansh Kumar</span>
+            </div>
+            <div class="fact-row">
+              <span class="fact-label">Class</span>
+              <span class="fact-val">Class 5A</span>
+            </div>
+            <div class="fact-row">
+              <span class="fact-label">School</span>
+              <span class="fact-val">DAV Public School, Saharsa, Bihar</span>
+            </div>
+            <div class="fact-row">
+              <span class="fact-label">Focus</span>
+              <span class="fact-val">Coding &amp; 3D Animated Websites</span>
+            </div>
+            <div class="fact-row">
+              <span class="fact-label">Email</span>
+              <span class="fact-val"><a href="mailto:ayanshkumar.1196@gmail.com">ayanshkumar.1196@gmail.com</a></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="container contact-grid">
+        <div class="reveal">
+          <div class="eyebrow">Get In Touch</div>
+          <h2>Need a website? Let's talk.</h2>
+          <p class="section-desc" style="margin-top: 14px;">
+            Send a message directly to my email with your website idea, and we can discuss the design and features.
+          </p>
+
+          <div class="email-card">
+            <div class="email-label">Direct Email</div>
+            <a class="email-address" href="mailto:ayanshkumar.1196@gmail.com">ayanshkumar.1196@gmail.com</a>
+            <div class="email-actions">
+              <button class="btn btn-primary btn-sm" id="copyEmailBtn" type="button">Copy Email</button>
+              <a class="btn btn-secondary btn-sm" href="mailto:ayanshkumar.1196@gmail.com?subject=Website%20Inquiry%20for%20Ayansh%20Kumar">Open Mail App</a>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact-form reveal" id="contactForm">
+          <div class="field-row">
+            <label class="field" for="senderName">
+              Your Name
+              <input id="senderName" type="text" placeholder="Your name" required />
+            </label>
+            <label class="field" for="senderEmail">
+              Your Email
+              <input id="senderEmail" type="email" placeholder="you@example.com" required />
+            </label>
+          </div>
+
+          <label class="field" for="projectType">
+            What kind of website do you need?
+            <select id="projectType">
+              <option value="Personal Portfolio">Personal Portfolio</option>
+              <option value="3D Animated Website">3D Animated Website</option>
+              <option value="School / Project Showcase">School / Project Showcase</option>
+              <option value="Business Landing Page">Business Landing Page</option>
+              <option value="Other Idea">Other Idea</option>
+            </select>
+          </label>
+
+          <label class="field" for="projectMsg">
+            Message
+            <textarea id="projectMsg" placeholder="Tell Ayansh about the website you want..." required></textarea>
+          </label>
+
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:14px;">
+            <button class="btn btn-primary" type="submit">Prepare Email Message</button>
+            <span class="form-feedback" id="formFeedback" role="status" aria-live="polite"></span>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 Ayansh Kumar · Class 5A, DAV Public School, Saharsa, Bihar</span>
+      <div class="footer-links">
+        <a href="#work">3D Work</a>
+        <a href="#skills">Skills</a>
+        <a href="#avatar">About</a>
+        <a href="mailto:ayanshkumar.1196@gmail.com">ayanshkumar.1196@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 3D Inspector Modal -->
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="modal-stage" id="modalStage">
+        <canvas id="modalCanvas" aria-label="Interactive full 3D project inspector"></canvas>
+        <button class="modal-close" id="modalCloseBtn" type="button" aria-label="Close inspector">×</button>
+        <div class="modal-controls">
+          <button class="ctrl-btn" id="modalWireBtn" type="button">Wireframe: Off</button>
+          <button class="ctrl-btn" id="modalResetBtn" type="button">Reset Angle</button>
+        </div>
+      </div>
+      <div class="modal-content">
+        <div>
+          <div class="eyebrow" id="modalCat">3D Web</div>
+          <h2 id="modalTitle" style="font-size: 1.75rem; margin-bottom: 10px;">Project Title</h2>
+          <p id="modalDesc" class="section-desc" style="max-width: none;"></p>
+        </div>
+        <div class="modal-specs">
+          <div class="spec-item"><span>Geometry</span><div id="modalGeo">—</div></div>
+          <div class="spec-item"><span>Shading</span><div id="modalShade">—</div></div>
+          <div class="spec-item"><span>Controls</span><div>Drag to orbit · Scroll / resize responsive</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
